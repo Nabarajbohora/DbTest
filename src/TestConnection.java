@@ -6,20 +6,17 @@ public class TestConnection {
             Class.forName("org.postgresql.Driver");
 
             Connection con = DriverManager.getConnection(
-                    "jdbc:postgresql://localhost:5432/tutdb",
+                    "jdbc:postgresql://localhost:5433/tutdb",
                     "postgres",
-                    "your_password"
+                    "root"
             );
 
             System.out.println("Connected Successfully!");
 
-            // Create statement
             Statement st = con.createStatement();
 
-            // Execute SELECT query
             ResultSet rs = st.executeQuery("SELECT * FROM students");
 
-            // Print results
             while (rs.next()) {
                 System.out.println(
                         rs.getInt("id") + " | " +

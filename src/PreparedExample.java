@@ -7,11 +7,13 @@ public class PreparedExample {
                     "jdbc:postgresql://localhost:5433/tutdb",
                     "postgres", "root");
 
-            String sql = "INSERT INTO students(name, email) VALUES (?, ?)";
+            String sql = "UPDATE students SET name=?, roll_no=? WHERE id=?";
             PreparedStatement ps = con.prepareStatement(sql);
 
             ps.setString(1, "Ram");
-            ps.setString(2, "ram@gmail.com");
+            ps.setInt(2, 12);
+            ps.setInt(3, 1);
+            ps.executeUpdate();
 
             ps.executeUpdate();
             System.out.println("Record Inserted Successfully");
